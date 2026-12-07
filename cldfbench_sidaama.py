@@ -15,6 +15,10 @@ class Dataset(BaseDataset):
     def cmd_makecldf(self, args):
         with self.cldf_log() as cldf_log:
             tables = self.process_sfm(self.get_sfm(preprocessor=preprocess), cldf_log)
+            for ex in tables.examples:
+                if 'Analyzed_Word' in ex:
+                    for c in ['Analyzed_Word', 'Gloss']:
+                        ex[c] = ['…' if (not v) or v == '...' else v for v in ex[c]]
 
             self.make_schema(args.writer.cldf, tables)
 
